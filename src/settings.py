@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 
+from src.fsgolf_autoswitch import default_settings
 from src.settings_base import SettingsBase
 
 
@@ -115,6 +116,9 @@ class Settings(SettingsBase):
             self.mevo_plus = {
                 "offline_mode": "No"
             }
+            save = True
+        if 'auto_switch' not in self.mevo_plus:
+            self.mevo_plus['auto_switch'] = default_settings()
             save = True
         if save:
             super().save()

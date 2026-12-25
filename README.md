@@ -1,3 +1,23 @@
+# MLM2PRO-GSPro-Connector with FS Golf Auto-Switch
+
+Modified version (December 2026) of springbok's
+[MLM2PRO-GSPro-Connector](https://github.com/springbok/MLM2PRO-GSPro-Connector) V1.04.51,
+under the same GPL-3.0 license. This is not an official release: please don't report
+problems with it to the original author.
+
+**Added:** when the launch monitor is set to MEVO+, the connector reads the distance to the
+pin from GSPro and switches FS Golf between Full Swing and Short Game mode.
+
+- Setup: select your device, open GSPro on a hole and FS Golf, then press *Setup* and
+  *Calibrate* in the *FS Golf Auto-Switch* panel. Calibrate again if a window changes size.
+- It is hidden and inactive for every other launch monitor, and does nothing while the putter
+  is selected.
+- Rapsodo MLM2PRO **Bluetooth** is not available, because its key is not in the public source.
+- Main code: `src/fsgolf_autoswitch.py`, `src/auto_switch.py`, `src/AutoSwitchForm.py`
+- Build: Python 3.12 `venv`, `pip install -r requirements.txt`, then `build.ps1`
+- Tests: `tests\test_switching.py`, `tests\test_app.py`, `tests\test_windows.py`
+
+---
 # MLM2PRO-GSPro-Connector
 GSPro connector for the MLM2Pro & Mevo+ Launch Monitors that includes Webcam or ExPutt putting.
 

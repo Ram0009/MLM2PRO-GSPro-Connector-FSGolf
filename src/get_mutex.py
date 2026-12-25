@@ -26,7 +26,8 @@ class GetMutex:
     """ Limits application to single instance """
 
     def __init__(self):
-        thisfile   = os.path.split(sys.argv[0])[-1]
+        # Same name as the original connector, so that only one of the two can run
+        thisfile   = 'MLM2Pro-GSPro-Connector.exe'
         self.name  = thisfile + "_{D0E858DF-985E-4907-B7FB-8D732C3FC3B9}"
         self.mutex = CreateMutex(None, False, self.name)
         self.error = GetLastError()

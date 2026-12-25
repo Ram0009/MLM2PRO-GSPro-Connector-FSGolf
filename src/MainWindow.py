@@ -9,6 +9,7 @@ from PySide6.QtWidgets import QMainWindow, QMessageBox, QTableWidgetItem, QTextE
 from src.SettingsForm import SettingsForm
 from src.MainWindow_ui import Ui_MainWindow
 from src.appdata import AppDataPaths
+from src.auto_switch import AutoSwitch
 from src.ball_data import BallData, BallMetrics
 from src.device_launch_monitor_bluetooth_mlm2pro import DeviceLaunchMonitorBluetoothMLM2PRO
 from src.device_launch_monitor_bluetooth_r10 import DeviceLaunchMonitorBluetoothR10
@@ -31,7 +32,7 @@ class LogTableCols:
 
 
 class MainWindow(QMainWindow, Ui_MainWindow):
-    version = 'V1.04.51'
+    version = 'V1.04.51 + FS Golf Auto-Switch 1.0'
     app_name = 'MLM2PRO-GSPro-Connector'
     good_shot_color = '#62ff00'
     good_putt_color = '#fbff00'
@@ -53,6 +54,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.putting_settings = PuttingSettings(self.app_paths)
         self.putting_settings_form = PuttingForm(main_window=self)
         self.putting = Putting(main_window=self)
+        self.auto_switch = AutoSwitch(main_window=self)
         self.setWindowTitle(f"{MainWindow.app_name} {MainWindow.version}")
         self.__setup_ui()
         self.__auto_start()
@@ -149,6 +151,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         # Reload updated settings
         self.settings.load()
         self.__setup_launch_monitor()
+        self.auto_switch.refresh()
 
     def __setup_launch_monitor(self):
         if self.settings_form.prev_device_id != self.settings.device_id:
@@ -187,6 +190,8 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.close()
 
     def closeEvent(self, event: QShowEvent) -> None:
+        logging.debug(f'{MainWindow.app_name} Closing auto-switch')
+        self.auto_switch.shutdown()
         logging.debug(f'{MainWindow.app_name} Closing gspro connection')
         self.gspro_connection.shutdown()
         logging.debug(f'{MainWindow.app_name} Closing putting')

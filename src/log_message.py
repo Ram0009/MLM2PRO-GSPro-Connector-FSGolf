@@ -10,6 +10,7 @@ class LogMessageSystems:
     EXPUTT_PUTTING = "ExPutt"
     RELAY_SERVER = "Relay Server"
     BLUETOOTH = "Bluetooth"
+    AUTO_SWITCH = "Auto-Switch"
 
 @dataclass
 class LogMessageTypes(Flag):

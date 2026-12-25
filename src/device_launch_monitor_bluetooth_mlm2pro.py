@@ -2,7 +2,8 @@ from typing import Optional
 
 from PySide6.QtBluetooth import QBluetoothDeviceInfo
 
-from src.bluetooth.mlm2pro_device import MLM2PRODevice, TokenExpiryStates
+from PySide6.QtWidgets import QMessageBox
+from src.bluetooth.mlm2pro_device import MLM2PRODevice, MLM2PROSecret, TokenExpiryStates
 from src.device_launch_monitor_bluetooth_base import DeviceLaunchMonitorBluetoothBase
 
 
@@ -16,6 +17,12 @@ class DeviceLaunchMonitorBluetoothMLM2PRO(DeviceLaunchMonitorBluetoothBase):
                         DeviceLaunchMonitorBluetoothMLM2PRO.BLUEZ_NAME_PREFIX]
         DeviceLaunchMonitorBluetoothBase.__init__(self, main_window=main_window, device_names=device_names)
         self._device: Optional[MLM2PRODevice] = None
+
+    def server_start_stop(self) -> None:
+        if MLM2PROSecret is None:
+            QMessageBox.warning(self.main_window, 'Not Available', 'MLM2PRO Bluetooth is not available in this build. Please use the original connector for it.')
+            return
+        super().server_start_stop()
 
     def device_found(self, device: QBluetoothDeviceInfo) -> None:
         super().device_found(device)
